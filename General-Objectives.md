@@ -1,0 +1,12 @@
+Compatibility management is a big problem for external network-available APIs. If someone is linking to version 1.0 of your API, then you deploy version 1.1, what happens?
+
+1. Upgrade or bust: you just accept their stuff randomly breaking and demand that they update their code. This is essentially unprofessional and is typically only done for popular services long past the point where the API originally became deprecated.
+2. Leave it till it breaks (thick server): you run a complete copy of the older environment, knowing that changes to the "master" version of the service may break it, and accepting that it may have security holes long after they're patched upstream. This can lead to client implementations which are irreparably incompatible and tends to lead to the "it suddenly broke"/"well you're using the deprecated version" conversation.
+3. Double the Maintenance: you run a complete copy of the older environment, and attempt to maintain it exactly as the "master" version. This may be better for the clients but either cripples your ability to deploy new stuff or doubles development cost, and it necessarily won't be able to retain its original level of reliability.
+4. Separate copy with maintenance (thin server): where the service code is a thin layer on top of something else, it can be maintained without overwhelming costs. It may still randomly break, but fixing it would be quick.
+5. Perpetual Compatibility: you can attempt to never build an incompatible version. This requires meticulous tracking of all behaviours (at the very least to distinguish a bug from something that was never a feature) and leaves the door open to DoS risks and security flaws; it also increases development costs and API complexity as you need ever more complicated ways to say "just do the current sane thing", particularly where older behaviour was strictly functional but bugged.
+6. Compatibility layer: you can attempt to build a service that translates from old to new and vice versa. This necessarily adds cost to the operation and may be difficult to do efficiently.
+
+This is here to help with that last one. It needs to run fairly efficiently in itself because it's a pretty hard sell to say you're turning a 250ms API into a 500ms API and the internal work needed is likely to add cost as well. It also needs to be reasonably simple to implement translation layers in, so no cryptic compiled interface.
+
+In the ideal case this should add only a few tens of ms to each request - little enough that it probably won't be noticed.
