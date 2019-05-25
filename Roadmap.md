@@ -1,9 +1,9 @@
 ## The Road to 1.0
 
 * Add introspectible storage
-* * Set up to accept a PSR-6 cache
-* * Tools to inspect the cache on the command line?
-* * Status endpoint?
+  * Set up to accept a PSR-6 cache
+  * Tools to inspect the cache on the command line?
+  * Status endpoint?
 * Test and improve large upload support
 * Test large download support
 * Deploy to Packagist as a 0.9 release
